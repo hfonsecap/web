@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma OpenAQ</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Sidebar Izquierdo -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span>⊞</span> Dashboard
+    </div>
+    <nav class="menu-lateral">
+      <a href="#" class="activo"><span>📊</span> Dashboard</a>
+      <a href="#"><span>📈</span> Gráfico en línea</a>
+      <a href="#"><span>📇</span> Tarjetas de red</a>
+      <a href="#"><span>📉</span> Valores actuales</a>
+      <a href="#"><span>📋</span> Tablas de datos</a>
+      <a href="#"><span>⚠️</span> Alertas Activas</a>
+    </nav>
+  </aside>
+
+  <!-- Contenedor Principal -->
+  <div class="main-wrapper">
+    
+    <!-- Barra Superior -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span style="cursor: pointer; font-size: 18px;">☰</span>
+        <h1 class="topbar-title">Plataforma de Gestión y Monitoreo Ambiental OpenAQ (Vue.js/React)</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="icon-bell">
+          🔔
+          <span class="badge-bell">1</span>
+        </div>
+        <div class="icon-user">👤</div>
+      </div>
+    </header>
+
+    <!-- Área de Scroll -->
+    <div class="content-scroll">
+      
+      <div class="dashboard-layout">
+        
+        <!-- COLUMNA IZQUIERDA (Cards, Mapa, Tabla) -->
+        <div class="columna-izq">
+          
+          <div>
+            <div class="seccion-titulo">DASHBOARD CARDS</div>
+            <section class="cards-grid">
+              <!-- Tarjeta 1 -->
+              <article class="card acento-azul">
+                <div class="card-header">
+                  <h3>Total de Dispositivos (Wokwi Sim.)</h3>
+                </div>
+                <p class="valor azul">145</p>
+              </article>
+
+              <!-- Tarjeta 2 -->
+              <article class="card acento-verde">
+                <div class="card-header">
+                  <h3>Promedio Global del Aire ⓘ</h3>
+                </div>
+                <p class="valor verde">52 <span style="font-size: 14px; color: var(--color-texto-muted); font-weight: normal;">índice</span></p>
+              </article>
+
+              <!-- Tarjeta 3 -->
+              <article class="card acento-rojo">
+                <div class="card-header">
+                  <h3>Alertas Activas (Ref: ✜)</h3>
+                </div>
+                <p class="valor rojo"><span style="font-size: 20px;">⚠️</span> 0</p>
+              </article>
+            </section>
+          </div>
+
+          <!-- Mapa -->
+          <section class="mapa-contenedor">
+            <!-- El fondo de mapa se maneja por CSS -->
+            <div style="position: absolute; bottom: 5px; right: 5px; background: white; padding: 2px 5px; font-size: 10px; border-radius: 2px;">+ | -</div>
+          </section>
+
+          <!-- Tabla con Filtro -->
+          <div>
+            <div class="tabla-header">
+              <div class="seccion-titulo" style="margin: 0;">TABLA DE DISPOSITIVOS IoT (WOKWI)</div>
+              <div>
+                <span style="font-size: 12px; margin-right: 5px;">Filter</span>
+                <input type="text" class="filtro-input" placeholder="Filtra">
+                <span style="font-size: 12px; margin-left: 5px;">▼</span>
+              </div>
+            </div>
+            
+            <section class="tabla-contenedor">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Device ID</th>
+                    <th>Ubicación <span>▼</span></th>
+                    <th>Sensor <span>▼</span></th>
+                    <th>Última Transmisión (Ref: ✜) <span>▼</span></th>
+                    <th>Estado <span>▼</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>WOKWI_ESP32_01</td>
+                    <td>Quito, Ecuador</td>
+                    <td>DHT22</td>
+                    <td>21/07/2023 10:32:11</td>
+                    <td><span class="estado-punto"></span> Activo</td>
+                  </tr>
+                  <tr>
+                    <td>WOKWI_ESP32_02</td>
+                    <td>Quito, Ecuador</td>
+                    <td>DHT22</td>
+                    <td>21/07/2023 11:32:15</td>
+                    <td><span class="estado-punto"></span> Activo</td>
+                  </tr>
+                  <tr>
+                    <td>WOKWI_ESP32_03</td>
+                    <td>Quito, Ecuador</td>
+                    <td>DHT22</td>
+                    <td>21/07/2023 11:32:33</td>
+                    <td><span class="estado-punto"></span> Activo</td>
+                  </tr>
+                  <tr>
+                    <td>WOKWI_ESP32_04</td>
+                    <td>Quito, Ecuador</td>
+                    <td>DHT22</td>
+                    <td>21/07/2023 11:32:37</td>
+                    <td><span class="estado-punto"></span> Activo</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+          </div>
+
+        </div> <!-- Fin Columna Izquierda -->
+
+        <!-- COLUMNA DERECHA (Detalles y Gráficos) -->
+        <aside class="columna-der">
+          <div class="panel-lateral">
+            <div class="panel-header">
+              DETALLES DE LA UBICACIÓN
+              <span style="cursor: pointer;">✕</span>
+            </div>
+            <div class="panel-body">
+              <p><strong>UBICACIÓN:</strong> Quito, Ecuador<br>Simulación Wokwi (Ref: ✜)</p>
+              <p><strong>PROVEEDOR:</strong> Red Nacional de Aire</p>
+              <p><strong>TIPO DE ESTACIÓN:</strong> Simulación Wokwi (Ref: ✜)</p>
+              
+              <strong>SENSORES DISPONIBLES:</strong>
+              <ul class="lista-sensores">
+                <li>Temperatura (DHT22)</li>
+                <li>Humedad (DHT22)</li>
+                <li>Calidad del Aire (Multi)</li>
+              </ul>
+
+              <strong>GRÁFICOS RESUMIDOS (Histórico 24h):</strong>
+              <div style="margin-top: 10px;">
+                
+                <!-- Gráfico 1 -->
+                <div class="grafico-contenedor">
+                  <div class="grafico-titulo">Temperatura (DHT22)</div>
+                  <div class="grafico-mock">
+                    <div class="bar-mock" style="height: 40%;"></div>
+                    <div class="bar-mock" style="height: 60%;"></div>
+                    <div class="bar-mock" style="height: 50%;"></div>
+                    <div class="bar-mock" style="height: 70%;"></div>
+                    <div class="bar-mock" style="height: 80%;"></div>
+                    <div class="bar-mock" style="height: 90%;"></div>
+                    <div class="bar-mock verde" style="height: 40%;"></div>
+                  </div>
+                  <div class="x-axis"><span>00:00</span><span>04:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+                </div>
+
+                <!-- Gráfico 2 -->
+                <div class="grafico-contenedor">
+                  <div class="grafico-titulo">Humedad (DHT22)</div>
+                  <div class="grafico-mock" style="align-items: center; border-left: 1px solid var(--color-border); padding-left: 0;">
+                    <div class="line-mock"></div>
+                  </div>
+                  <div class="x-axis"><span>00:00</span><span>04:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+                </div>
+
+                <!-- Gráfico 3 -->
+                <div class="grafico-contenedor">
+                  <div class="grafico-titulo">Calidad del Aire (Multi)</div>
+                  <div class="grafico-mock">
+                    <div class="bar-mock verde" style="height: 20%;"></div>
+                    <div class="bar-mock verde" style="height: 30%;"></div>
+                    <div class="bar-mock" style="height: 60%; background-color: #fbbf24;"></div>
+                    <div class="bar-mock" style="height: 75%; background-color: #fbbf24;"></div>
+                    <div class="bar-mock" style="height: 50%;"></div>
+                    <div class="bar-mock" style="height: 85%; background-color: #f97316;"></div>
+                    <div class="bar-mock" style="height: 40%;"></div>
+                  </div>
+                  <div class="x-axis"><span>08:00</span><span>04:00</span><span>10:00</span><span>12:00</span><span>18:00</span></div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div> <!-- Fin Layout Grid -->
+
+      <div class="footer-text">
+        Powered by OpenAQ Data and Wokwi Virtual Devices (see architecture diagram)
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
